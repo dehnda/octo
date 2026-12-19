@@ -10,6 +10,7 @@ GLAD_DIR := third-party/glad/glad
 
 # Project sources
 SRCS     := $(wildcard src/*.cpp)
+HDRS     := $(wildcard src/*.h)
 OBJS     := $(patsubst src/%.cpp,$(BUILD)/src/%.o,$(SRCS))
 
 # GLAD
@@ -44,9 +45,9 @@ all: $(TARGET) compile_commands.json
 src/gl.hpp: third-party/glad/glad/include/glad/gl.h tools/gen_gl_wrappers.py
 	python3 tools/gen_gl_wrappers.py $< $@
 
-$(OBJS): src/gl.hpp
+$(OBJS): src/gl.hpp $(HDRS)
 
-compile_commands.json: tools/gen_compile_commands.py $(SRCS) $(GLAD_SRC) $(GLFW_FULL_SRCS)
+compile_commands.json: tools/gen_compile_commands.py $(SRCS) $(HDRS) $(GLAD_SRC) $(GLFW_FULL_SRCS)
 	python3 tools/gen_compile_commands.py "$(CXX)" "$(CXXFLAGS)" "$(CC)" "$(CFLAGS)" "$(SRCS)" "$(GLAD_SRC) $(GLFW_FULL_SRCS)"
 
 $(TARGET): $(OBJS) $(GLAD_OBJ) $(GLFW_OBJS)
