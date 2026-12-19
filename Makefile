@@ -34,7 +34,7 @@ X11_LIBS := $(shell pkg-config --libs x11 xrandr xinerama xcursor xi) -ldl -lpth
 INCLUDES := -I$(GLFW_DIR)/include -I$(GLAD_DIR)/include -Isrc
 
 CFLAGS   := -O2 -D_DEFAULT_SOURCE -D_GLFW_X11 $(INCLUDES)
-CXXFLAGS := -std=c++17 -O2 -Wall -Wextra $(INCLUDES)
+CXXFLAGS := -std=c++20 -O2 -Wall -Wextra $(INCLUDES)
 LDFLAGS  :=
 LDLIBS   := $(X11_LIBS)
 

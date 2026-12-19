@@ -1,5 +1,7 @@
+#include "logger.h"
 #include <fstream>
 #include <iterator>
+#include <memory>
 #include <string>
 
 #define GLFW_INCLUDE_NONE
@@ -10,6 +12,7 @@
 
 int main() {
   {
+    octo::Logger logger{std::make_unique<octo::TerminalSink>() sink};
     octo::Window window{"The Kraken", 800, 600};
 
     /* Create a variable to hold the VAO identifier */
@@ -21,7 +24,8 @@ int main() {
     /* This is a handle to the shader program */
     GLuint shaderProgram;
 
-    /* These pointers will receive the contents of our shader source code files */
+    /* These pointers will receive the contents of our shader source code files
+     */
     // GLchar *vertexSource, *fragmentSource;
 
     /* These are handles used to reference the shaders */
@@ -34,11 +38,13 @@ int main() {
 
     /*---------------------- Initialise VBO - (Note: do only once, at start of
      * program) ---------------------*/
-    /* Core profile requires a VAO to store the vertex attribute configuration */
+    /* Core profile requires a VAO to store the vertex attribute configuration
+     */
     glGenVertexArrays(1, &vertexArrayObject);
     glBindVertexArray(vertexArrayObject);
 
-    /* Create a new VBO and use the variable "triangleVBO" to store the VBO id */
+    /* Create a new VBO and use the variable "triangleVBO" to store the VBO id
+     */
     glGenBuffers(1, &triangleVBO);
 
     /* Make the new VBO active */
