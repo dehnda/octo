@@ -1,8 +1,6 @@
 #include "window.h"
 
-octo::Window::Window() : _title("The Kraken"), _width(800), _height(600) {
-  Window(_title, _width, _height);
-}
+octo::Window::Window() : Window("The Kraken", 800, 600) {}
 
 octo::Window::Window(std::string title, std::uint16_t width,
                      std::uint16_t height) {
