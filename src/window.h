@@ -1,8 +1,9 @@
 #pragma once
 
+#include "logger.h"
 #include <memory>
 #define GLFW_INCLUDE_NONE
-#include "gl.hpp"
+// #include "gl.hpp"
 #include <GLFW/glfw3.h>
 
 #include <cstdint>
@@ -23,8 +24,8 @@ private:
   std::unique_ptr<GLFWwindow, GLFWwindowDeleter> _window;
 
 public:
-  Window();
-  Window(std::string title, std::uint16_t _width, std::uint16_t _height);
+  Window(std::string title, std::uint16_t width, std::uint16_t height,
+         octo::Logger &logger);
 
   auto Handle() const -> GLFWwindow *;
 };

@@ -12,8 +12,8 @@
 
 int main() {
   {
-    octo::Logger logger{std::make_unique<octo::TerminalSink>() sink};
-    octo::Window window{"The Kraken", 800, 600};
+    octo::Logger logger{std::make_unique<octo::TerminalSink>()};
+    octo::Window window{"The Kraken", 800, 600, logger};
 
     /* Create a variable to hold the VAO identifier */
     GLuint vertexArrayObject;

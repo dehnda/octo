@@ -1,12 +1,11 @@
 #include "window.h"
-
-octo::Window::Window() : Window("The Kraken", 800, 600) {}
+#include "gl.hpp"
 
 octo::Window::Window(std::string title, std::uint16_t width,
-                     std::uint16_t height) {
+                     std::uint16_t height, octo::Logger &logger) {
   // create window
   if (!glfwInit()) {
-    std::fprintf(stderr, "Failed to initialize GLFW\n");
+    logger.error("Failed to initialize GLFW");
     // throw exception probably?
   }
 
@@ -17,7 +16,7 @@ octo::Window::Window(std::string title, std::uint16_t width,
   GLFWwindow *window =
       glfwCreateWindow(width, height, title.c_str(), nullptr, nullptr);
   if (!window) {
-    std::fprintf(stderr, "Failed to create GLFW window\n");
+    logger.error("Failed to create GLFW window");
     glfwTerminate();
     // throw exception probably?
   }
@@ -27,7 +26,7 @@ octo::Window::Window(std::string title, std::uint16_t width,
   glfwMakeContextCurrent(_window.get());
 
   if (!gladLoadGL((GLADloadfunc)glfwGetProcAddress)) {
-    std::fprintf(stderr, "Failed to initialize GLAD\n");
+    logger.error("Failed to initialize GLAD");
     glfwTerminate();
     // throw exception probably?
   }
