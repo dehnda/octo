@@ -2,7 +2,8 @@
 #include "gl.hpp"
 
 octo::Window::Window(std::string title, std::uint16_t width,
-                     std::uint16_t height, octo::Logger &logger) {
+                     std::uint16_t height, octo::Logger &logger)
+    : _title(title), _width(width), _height(height) {
   // create window
   if (!glfwInit()) {
     logger.error("Failed to initialize GLFW");
@@ -14,7 +15,7 @@ octo::Window::Window(std::string title, std::uint16_t width,
   glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
   GLFWwindow *window =
-      glfwCreateWindow(width, height, title.c_str(), nullptr, nullptr);
+      glfwCreateWindow(_width, _height, _title.c_str(), nullptr, nullptr);
   if (!window) {
     logger.error("Failed to create GLFW window");
     glfwTerminate();
